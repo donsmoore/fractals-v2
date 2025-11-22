@@ -1,0 +1,17 @@
+[Unit]
+Description=Fractal Explorer Go tile API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/html/fractals/v2/backend
+ExecStart=/usr/local/bin/fractal-backend
+Restart=on-failure
+RestartSec=2
+Environment=GOMAXPROCS=1
+
+[Install]
+WantedBy=multi-user.target

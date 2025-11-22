@@ -1,0 +1,8 @@
+# Build artifacts
+frontend/wasm/fractal.wasm
+frontend/wasm/wasm_exec.js
+backend/fractal-backend
+
+# Binary caches
+*.log
+.DS_Store

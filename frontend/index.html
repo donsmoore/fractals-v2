@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fractal Explorer v2</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app">
+        <div class="viewport">
+            <canvas id="fractalCanvas" aria-label="Interactive fractal viewport"></canvas>
+            <canvas id="zoomOverlay" aria-hidden="true"></canvas>
+        </div>
+        <section class="controls" aria-label="Fractal Controls">
+            <button id="collapseControls" type="button" class="collapse-btn" aria-expanded="true">
+                Hide Controls
+            </button>
+            <div class="controls-body">
+            <div class="control-row">
+                <button id="zoomIn" type="button">Zoom In</button>
+                <button id="zoomOut" type="button">Zoom Out</button>
+                <button id="reset" type="button">Reset</button>
+            </div>
+            <label for="fractalSelect">Fractal</label>
+            <select id="fractalSelect">
+                <option value="mandelbrot" selected>Mandelbrot</option>
+                <option value="julia">Julia</option>
+            </select>
+            <label for="paletteSelect">Color Palette</label>
+            <select id="paletteSelect">
+                <option value="classic" selected>Classic</option>
+                <option value="fire">Molten Fire</option>
+                <option value="ice">Glacial Ice</option>
+                <option value="psychedelic">Psychedelic</option>
+                <option value="random">Random Waves</option>
+                <option value="rainbow">Rainbow Sweep</option>
+            </select>
+            <label class="inline">
+                <input type="checkbox" id="colorCycle" />
+                Color Cycle
+            </label>
+            <button id="zoomBox" type="button" class="toggle">Zoom Box</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="wasm/wasm_exec.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
